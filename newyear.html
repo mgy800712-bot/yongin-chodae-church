@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027년 나에게 주시는 말씀 · 송전초대교회 청소년부</title>
+<meta name="description" content="이름을 쓰고 별을 누르면, 2027년 한 해 품고 갈 말씀 한 구절이 나와요.">
+<meta property="og:url" content="https://mgy800712-bot.github.io/yongin-chodae-church/newyear.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="송전초대교회 청소년부">
+<meta property="og:title" content="2027년 나에게 주시는 말씀 ✨">
+<meta property="og:description" content="이름 쓰고 별을 눌러 보세요. 한 해 품고 갈 말씀 한 구절이 나와요.">
+<meta property="og:image" content="https://mgy800712-bot.github.io/yongin-chodae-church/assets/img/og-newyear.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2027년 나에게 주시는 말씀 · 별을 눌러 보세요">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027년 나에게 주시는 말씀 ✨">
+<meta name="twitter:description" content="이름 쓰고 별을 눌러 보세요.">
+<meta name="twitter:image" content="https://mgy800712-bot.github.io/yongin-chodae-church/assets/img/og-newyear.jpg?v=1">
+<link rel="canonical" href="https://mgy800712-bot.github.io/yongin-chodae-church/newyear.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{ --gold:#ffd470; --gold-d:#e0a93a; --ink:#f3eeff; --mute:#9a93bd; }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    background:radial-gradient(120% 80% at 50% 12%,#2b2566 0%,#161238 48%,#0a0820 100%) fixed;
+    color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;
+    -webkit-text-size-adjust:100%;overflow-x:hidden}
+
+  /* 별가루 */
+  .sky{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      radial-gradient(1.6px 1.6px at 12% 18%,#fff,transparent),
+      radial-gradient(1.4px 1.4px at 78% 12%,#ffe9b0,transparent),
+      radial-gradient(1.2px 1.2px at 33% 62%,#fff,transparent),
+      radial-gradient(1.8px 1.8px at 88% 54%,#fff,transparent),
+      radial-gradient(1.2px 1.2px at 58% 82%,#ffe9b0,transparent),
+      radial-gradient(1.4px 1.4px at 22% 88%,#fff,transparent),
+      radial-gradient(1.2px 1.2px at 67% 34%,#fff,transparent);
+    animation:twinkle 4.5s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.55}50%{opacity:1}}
+
+  .wrap{position:relative;z-index:1;max-width:440px;margin:0 auto;
+    min-height:100svh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:34px 22px;text-align:center}
+
+  .from{margin:0 0 10px;font-size:14px;color:var(--gold);font-weight:700;min-height:20px}
+  h1{margin:0;font-size:clamp(26px,7.6vw,34px);font-weight:900;line-height:1.3;letter-spacing:-.02em}
+  h1 b{color:var(--gold)}
+  .lead{margin:12px 0 0;font-size:15px;color:var(--mute);line-height:1.6}
+
+  .name{margin:26px 0 0;width:100%;max-width:300px;padding:15px 18px;
+    background:rgba(255,255,255,.07);border:2px solid rgba(255,212,112,.4);border-radius:14px;
+    color:#fff;font:700 17px/1 "Noto Sans KR",sans-serif;text-align:center}
+  .name::placeholder{color:#8b84ad;font-weight:500}
+  .name:focus{outline:none;border-color:var(--gold);background:rgba(255,255,255,.12)}
+
+  /* 별 단추 */
+  .star{margin:26px 0 0;width:148px;height:148px;background:none;border:0;padding:0;
+    cursor:pointer;position:relative;animation:float 3.4s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .star svg{width:100%;height:100%;display:block;
+    filter:drop-shadow(0 0 22px rgba(255,200,90,.65))}
+  .star::after{content:'';position:absolute;inset:14%;border-radius:50%;
+    border:2px solid rgba(255,212,112,.75);opacity:0;animation:ring 2s ease-out infinite}
+  @keyframes ring{0%{transform:scale(.8);opacity:.9}100%{transform:scale(2);opacity:0}}
+  .tap{margin:14px 0 0;font-size:15px;font-weight:700;color:var(--gold)}
+
+  .burst{animation:burst .55s cubic-bezier(.3,-.5,.5,1) forwards}
+  @keyframes burst{45%{transform:scale(1.45) rotate(22deg)}100%{transform:scale(.2) rotate(170deg);opacity:0}}
+
+  /* 말씀 카드 */
+  .card{display:none;width:100%;background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,212,112,.3);border-radius:20px;padding:30px 24px 26px;
+    box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .card.on{display:block;animation:rise .7s cubic-bezier(.2,.8,.3,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  .who{margin:0;font-size:15px;font-weight:700;color:var(--gold)}
+  .verse{margin:14px 0 0;font-family:"Noto Serif KR",serif;font-size:clamp(19px,5.4vw,22px);
+    font-weight:600;line-height:1.72;color:#fff}
+  .ref{margin:14px 0 0;font-size:14px;font-weight:700;color:var(--gold-d);letter-spacing:.02em}
+  .bless{margin:18px 0 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);
+    font-size:14.5px;line-height:1.65;color:#cfc8ea}
+
+  .acts{display:none;width:100%;margin-top:18px}
+  .acts.on{display:block;animation:rise .7s cubic-bezier(.2,.8,.3,1) .18s both}
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;
+    font:700 16.5px/1.3 "Noto Sans KR",sans-serif;cursor:pointer;margin-bottom:10px;
+    text-decoration:none;text-align:center;
+    background:linear-gradient(#ffd470,#e8a830);color:#2a1c00;
+    transition:transform .14s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.ghost{background:transparent;color:var(--ink);border:2px solid rgba(255,255,255,.3);margin-bottom:0}
+  .foot{margin:24px 0 0;font-size:12.5px;color:#766e99;line-height:1.7}
+  .foot a{color:#9a90c9}
+</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true"></div>
+
+<main class="wrap">
+  <p class="from" id="from"></p>
+
+  <h1 id="title"><b>2027년</b><br>너에게 주시는 말씀</h1>
+  <p class="lead" id="lead">이름을 쓰고 별을 눌러 봐 ✨</p>
+
+  <input class="name" id="name" type="text" maxlength="12" placeholder="이름" autocomplete="off"
+         enterkeyhint="go" aria-label="이름">
+
+  <button class="star" id="star" aria-label="별 누르기">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff3c9"/><stop offset=".5" stop-color="#ffd470"/>
+        <stop offset="1" stop-color="#e09a22"/></linearGradient></defs>
+      <polygon points="50,4 61.8,35.5 95,37.5 69,58.5 77.6,91 50,72.5 22.4,91 31,58.5 5,37.5 38.2,35.5"
+               fill="url(#g)" stroke="#fff6da" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+  </button>
+  <p class="tap" id="tap">눌러 보세요 👆</p>
+
+  <section class="card" id="card" aria-live="polite">
+    <p class="who" id="who"></p>
+    <p class="verse" id="verse"></p>
+    <p class="ref" id="ref"></p>
+    <p class="bless" id="bless"></p>
+  </section>
+
+  <div class="acts" id="acts">
+    <button class="btn" id="share">친구에게 보내기 ✨</button>
+    <a class="btn ghost" href="saturday.html">토요 카페 보러 가기</a>
+  </div>
+
+  <p class="foot">송전초대교회 청소년부<br>경기 용인시 처인구 이동읍 경기동로 679 3층</p>
+</main>
+
+<script>
+// 말씀 목록 — 이 배열만 고치면 된다. 교회에서 쓰는 번역으로 바꿔 넣으세요.
+var V = [
+  ["내가 너와 함께 있어 네가 어디로 가든지 너를 지키리라","창세기 28:15"],
+  ["강하고 담대하라 두려워하지 말며 놀라지 말라 네 하나님 여호와가 너와 함께 하느니라","여호수아 1:9"],
+  ["여호와는 나의 목자시니 내게 부족함이 없으리로다","시편 23:1"],
+  ["네 길을 여호와께 맡기라 그를 의지하면 그가 이루시리라","시편 37:5"],
+  ["주의 말씀은 내 발에 등이요 내 길에 빛이니이다","시편 119:105"],
+  ["너는 마음을 다하여 여호와를 신뢰하고 네 명철을 의지하지 말라","잠언 3:5"],
+  ["네 행사를 여호와께 맡기라 그리하면 네가 경영하는 것이 이루어지리라","잠언 16:3"],
+  ["두려워하지 말라 내가 너와 함께 함이라 놀라지 말라 나는 네 하나님이 됨이라","이사야 41:10"],
+  ["오직 여호와를 앙망하는 자는 새 힘을 얻으리니 독수리가 날개 치며 올라감 같을 것이요","이사야 40:31"],
+  ["너는 내게 부르짖으라 내가 네게 응답하겠고 크고 은밀한 일을 네게 보이리라","예레미야 33:3"],
+  ["너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라","마태복음 6:33"],
+  ["수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라","마태복음 11:28"],
+  ["너희는 세상의 빛이라","마태복음 5:14"],
+  ["구하라 그리하면 너희에게 주실 것이요 찾으라 그리하면 찾아낼 것이요","마태복음 7:7"],
+  ["볼지어다 내가 세상 끝날까지 너희와 항상 함께 있으리라","마태복음 28:20"],
+  ["할 수 있거든이 무슨 말이냐 믿는 자에게는 능히 하지 못할 일이 없느니라","마가복음 9:23"],
+  ["하나님의 모든 말씀은 능하지 못하심이 없느니라","누가복음 1:37"],
+  ["내가 세상을 이기었노라","요한복음 16:33"],
+  ["진리를 알지니 진리가 너희를 자유롭게 하리라","요한복음 8:32"],
+  ["내가 곧 길이요 진리요 생명이니","요한복음 14:6"],
+  ["내가 너희를 사랑한 것 같이 너희도 서로 사랑하라","요한복음 13:34"],
+  ["하나님을 사랑하는 자 곧 그의 뜻대로 부르심을 입은 자들에게는 모든 것이 합력하여 선을 이루느니라","로마서 8:28"],
+  ["소망 중에 즐거워하며 환난 중에 참으며 기도에 항상 힘쓰며","로마서 12:12"],
+  ["사랑은 오래 참고 사랑은 온유하며","고린도전서 13:4"],
+  ["항상 기뻐하라 쉬지 말고 기도하라 범사에 감사하라","데살로니가전서 5:16-18"],
+  ["내게 능력 주시는 자 안에서 내가 모든 것을 할 수 있느니라","빌립보서 4:13"],
+  ["아무것도 염려하지 말고 다만 모든 일에 기도와 간구로 너희 구할 것을 하나님께 아뢰라","빌립보서 4:6"],
+  ["누구든지 너의 연소함을 업신여기지 못하게 하고 오직 말과 행실과 사랑과 믿음과 정절에 있어서 믿는 자에게 본이 되어","디모데전서 4:12"],
+  ["하나님이 우리에게 주신 것은 두려워하는 마음이 아니요 오직 능력과 사랑과 절제하는 마음이니","디모데후서 1:7"],
+  ["믿음은 바라는 것들의 실상이요 보이지 않는 것들의 증거니","히브리서 11:1"],
+  ["너희 염려를 다 주께 맡기라 이는 그가 너희를 돌보심이라","베드로전서 5:7"],
+  ["우리가 사랑함은 그가 먼저 우리를 사랑하셨음이라","요한일서 4:19"]
+];
+
+// 짧은 축복 — 구절과 짝이 아니라 따로 섞인다
+var B = [
+  "올 한 해, 이 말씀 하나 품고 가 보자.",
+  "힘든 날에 이 구절을 다시 꺼내 보면 좋겠어.",
+  "너를 위해 준비된 말씀이야. 잊지 말자.",
+  "2027년 네 걸음마다 이 말씀이 함께하길.",
+  "오늘 이 말씀이 너에게 와 닿았으면 좋겠다.",
+  "이 말씀처럼 자라는 한 해가 되길 기도할게."
+];
+
+// 이름에서 같은 값이 나오게 — 다시 열어도 말씀이 바뀌지 않는다
+function seed(s){
+  var h = 2166136261;
+  for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  // 마무리 섞기 — 없으면 짧은 이름들이 같은 구절로 몰린다
+  h ^= h >>> 16; h = Math.imul(h, 2246822507);
+  h ^= h >>> 13; h = Math.imul(h, 3266489909); h ^= h >>> 16;
+  return h >>> 0;
+}
+
+var q = new URLSearchParams(location.search);
+var from = (q.get('from') || '').replace(/\s+/g,' ').trim().slice(0,12);
+if (from) document.getElementById('from').textContent = from + '님이 보냈어요';
+
+var nameEl = document.getElementById('name'),
+    starEl = document.getElementById('star'),
+    tapEl  = document.getElementById('tap'),
+    cardEl = document.getElementById('card'),
+    actsEl = document.getElementById('acts'),
+    done = false, picked = '';
+
+function draw(){
+  if (done) return;
+  var who = nameEl.value.replace(/\s+/g,' ').trim().slice(0,12);
+  if (!who){ nameEl.focus(); tapEl.textContent = '이름부터 써 줘 🙂'; return; }
+  done = true;
+  picked = who;
+
+  var s = seed(who);
+  var v = V[s % V.length];
+  document.getElementById('who').textContent = who + '님에게 주시는 말씀';
+  document.getElementById('verse').textContent = '"' + v[0] + '"';
+  document.getElementById('ref').textContent = v[1];
+  document.getElementById('bless').textContent = B[(s >>> 7) % B.length];
+
+  starEl.classList.add('burst');
+  tapEl.remove(); nameEl.remove();
+  document.getElementById('title').remove();
+  document.getElementById('lead').remove();
+  setTimeout(function(){
+    starEl.remove();
+    cardEl.classList.add('on');
+    actsEl.classList.add('on');
+  }, 500);
+}
+
+starEl.addEventListener('click', draw);
+nameEl.addEventListener('keydown', function(e){ if (e.key === 'Enter') draw(); });
+
+document.getElementById('share').addEventListener('click', function(){
+  var url = location.href.split(/[?#]/)[0] + '?from=' + encodeURIComponent(picked);
+  var data = {
+    title: '2027년 나에게 주시는 말씀',
+    text: '2027년 너에게 주시는 말씀이 있어 ✨ 이름 쓰고 별을 눌러 봐 👇',
+    url: url
+  };
+  var btn = this;
+  if (navigator.share){ navigator.share(data).catch(function(){}); return; }
+  var ok = function(){
+    btn.textContent = '링크를 복사했어요';
+    setTimeout(function(){ btn.textContent = '친구에게 보내기 ✨'; }, 2200);
+  };
+  if (navigator.clipboard) navigator.clipboard.writeText(url).then(ok, ok); else ok();
+});
+</script>
+</body>
+</html>
