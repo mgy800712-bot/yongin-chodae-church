@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="송전초대교회 청소년부">
 <meta property="og:title" content="2027년 나에게 주시는 말씀 ✨">
 <meta property="og:description" content="이름 쓰고 별을 눌러 보세요. 한 해 품고 갈 말씀 한 구절이 나와요.">
-<meta property="og:image" content="https://mgy800712-bot.github.io/yongin-chodae-church/assets/img/og-newyear.jpg?v=1">
+<meta property="og:image" content="https://mgy800712-bot.github.io/yongin-chodae-church/assets/img/og-newyear.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="2027년 나에게 주시는 말씀 · 별을 눌러 보세요">
@@ -18,137 +18,165 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root{ --a:#2b2566; --b:#161238; --c:#0a0820; --hi:#ffd470; --ink:#f3eeff; --mute:#b1a9d3; }
+  :root{ --hi:#ffe2a4; --mid:#1b2350; --low:#3b3a63; --ink:#f4f1ea; --mute:#c3c6dc; --hair:rgba(244,241,234,.26);
+    --serif:"Gowun Batang","Nanum Myeongjo",serif; --ease:cubic-bezier(.16,1,.3,1) }
   *{box-sizing:border-box}
   [hidden]{display:none!important}
-  html,body{margin:0;min-height:100%}
-  html{background:var(--c)}
-  body{color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;word-break:keep-all;
-    -webkit-text-size-adjust:100%;overflow-x:hidden}
-  button,input{font-family:inherit}
-  :focus-visible{outline:3px solid #fff;outline-offset:3px}
+  html{background:#0a0e22;color-scheme:dark}
+  body{margin:0;color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;font-size:15px;line-height:1.6;
+    word-break:keep-all;-webkit-text-size-adjust:100%;overflow-x:hidden;accent-color:var(--hi)}
+  button,input{font:inherit;color:inherit}
+  h1,h2,p{margin:0}
+  ::selection{background:var(--hi);color:#0a0e22}
+  :focus-visible{outline:2px solid var(--hi);outline-offset:4px;border-radius:4px}
 
-  .sky{position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background:radial-gradient(120% 80% at 50% 12%,var(--a) 0%,var(--b) 48%,var(--c) 100%)}
-  .sky::after{content:'';position:absolute;inset:0;
-    background-image:
-      radial-gradient(1.6px 1.6px at 12% 18%,#fff,transparent),
-      radial-gradient(1.4px 1.4px at 78% 12%,#ffe9b0,transparent),
-      radial-gradient(1.2px 1.2px at 33% 62%,#fff,transparent),
-      radial-gradient(1.8px 1.8px at 88% 54%,#fff,transparent),
-      radial-gradient(1.2px 1.2px at 58% 82%,#ffe9b0,transparent),
-      radial-gradient(1.4px 1.4px at 22% 88%,#fff,transparent),
-      radial-gradient(1.2px 1.2px at 67% 34%,#fff,transparent);
-    animation:twinkle 4.5s ease-in-out infinite}
-  @keyframes twinkle{0%,100%{opacity:.55}50%{opacity:1}}
+  /* 밤하늘 위로, 별을 누르면 그 마음 빛깔의 새벽이 밝아 온다 */
+  .sky,.dawn{position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:linear-gradient(#080b1c 0%,#0e1430 42%,#1b2350 78%,#3b3a63 112%)}
+  .dawn{background:linear-gradient(#080b1c 0%,#0f1531 30%,var(--mid) 68%,var(--low) 104%);opacity:0;transition:opacity 1.5s var(--ease)}
+  .dawned .dawn{opacity:1}
+  #field{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;transition:opacity 1.5s var(--ease)}
+  .dawned #field{opacity:.3}
 
-  .wrap{max-width:440px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;
-    justify-content:center;padding:34px 22px;text-align:center}
-  .from{margin:0 0 18px;font-size:15px;line-height:1.6;color:var(--hi);font-weight:700}
-  .from q{display:block;color:#fff;font-size:18px}
-  h1{margin:0;font-size:clamp(26px,7.6vw,34px);font-weight:900;line-height:1.3;letter-spacing:-.02em}
-  h1 b{color:var(--hi)}
-  .lead{margin:22px 0 0;font-size:15.5px;font-weight:700;color:var(--hi);line-height:1.6}
+  .wrap{max-width:420px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding:44px 24px 28px;text-align:center}
+  #ask{margin:auto 0}
+  .from{margin-bottom:30px;color:var(--mute)}
+  .from q{display:block;margin-top:4px;font-family:var(--serif);font-size:20px;color:var(--hi)}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(29px,9vw,38px);line-height:1.36;letter-spacing:-.03em;text-wrap:balance}
+  h2{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.5;letter-spacing:-.01em;text-wrap:balance}
 
-  .field{width:100%;padding:15px 18px;background:rgba(255,255,255,.08);
-    border:2px solid rgba(255,255,255,.28);border-radius:14px;color:#fff;font-size:17px;font-weight:700;text-align:center}
-  .field::placeholder{color:var(--mute);font-weight:500}
-  .field:focus{outline:none;border-color:var(--hi)}
-  #name{margin-top:22px}
+  /* 밑줄 한 줄짜리 이름 칸 */
+  .line{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--hair);padding:0 2px;transition:border-color .3s}
+  .line span{flex:none;font-size:14px;color:var(--mute)}
+  .line input{flex:1;min-width:0;padding:12px 0;background:none;border:0;border-radius:0;outline:none;caret-color:var(--hi);
+    font-family:var(--serif);font-size:20px}
+  .line input::placeholder{color:#a9adc8;opacity:1}
+  .line:focus-within{border-color:var(--hi)}
+  #ask .line{max-width:270px;margin:28px auto 0}
+  .lead{margin-top:32px;color:var(--mute)}
+  .lead.warn{color:var(--hi)}
 
-  /* 마음 별 다섯 개 */
-  .moods{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 6px;margin-top:14px}
-  .mood{width:31%;min-width:92px;padding:6px 0;background:none;border:0;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
-  .mood svg{display:block;width:74px;height:74px;margin:0 auto 4px;animation:float 3.4s ease-in-out infinite;
-    filter:drop-shadow(0 0 14px var(--glow))}
-  .mood:nth-child(even) svg{animation-delay:-1.7s}
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-  .mood.burst svg{animation:burst .55s cubic-bezier(.3,-.5,.5,1) forwards}
-  @keyframes burst{45%{transform:scale(1.7) rotate(22deg)}100%{transform:scale(.2) rotate(170deg);opacity:0}}
+  /* 별 — 가는 빛살 */
+  .star{position:relative;display:block;width:var(--s);height:var(--s);margin:0 auto}
+  .star::before{content:'';position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(circle,currentColor,transparent 62%);opacity:.34}
+  .star svg{position:relative;display:block;width:100%;height:100%;fill:currentColor;overflow:visible}
 
-  .rise{animation:rise .7s cubic-bezier(.2,.8,.3,1) both}
-  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-  .card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:28px 22px 24px}
-  .card h2{margin:0;font-size:15px;font-weight:700;color:var(--hi)}
-  .verse{margin:14px 0 0;font-family:"Noto Serif KR",serif;font-size:clamp(19px,5.4vw,22px);font-weight:600;line-height:1.72;color:#fff}
-  .ref{margin:12px 0 0;font-size:14px;font-weight:700;color:var(--hi)}
-  .bless{margin:18px 0 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.15);font-size:14.5px;line-height:1.65}
-  .pair{margin-top:14px}
-  .pair .verse{font-size:18px}
+  /* 마음 다섯 개가 이루는 별자리 */
+  .moods{position:relative;height:312px;margin-top:14px}
+  .moods > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .moods line{stroke:var(--ink);stroke-width:1;opacity:.3;vector-effect:non-scaling-stroke}
+  .mood{position:absolute;width:98px;height:104px;margin:-37px 0 0 -49px;padding:0;background:none;border:0;cursor:pointer;
+    display:flex;flex-direction:column;justify-content:flex-start;-webkit-tap-highlight-color:transparent}
+  /* 셋째 별은 아래로 선이 지나가 이름을 위에 둔다 */
+  .mood:nth-of-type(3){flex-direction:column-reverse;margin-top:-67px}
+  .mood .box{height:74px;display:grid;place-items:center}
+  .mood b{font-family:var(--serif);font-weight:400;font-size:16px;line-height:1.5;white-space:nowrap}
+  .mood .star{transition:transform .5s var(--ease)}
+  .mood .star svg{animation:glint 4.2s ease-in-out infinite;animation-delay:var(--d)}
+  @keyframes glint{0%,100%{opacity:1}50%{opacity:.62}}
+  @media (hover:hover){ .mood:hover .star{transform:scale(1.16)} }
+  .mood:active .star{transform:scale(.9)}
+  .leave > *, .leave .mood:not(.on), .leave .mood b, .leave line{transition:opacity .4s;opacity:0}
+  .leave > .moods{opacity:1}
+  .leave .mood svg{animation:none}
 
-  .btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;margin-top:12px;
-    font-size:16.5px;font-weight:700;line-height:1.3;cursor:pointer;text-decoration:none;text-align:center;
-    background:var(--hi);color:#1c1430;transition:transform .14s ease}
-  .btn:active{transform:scale(.97)}
-  .btn.ghost{background:transparent;color:var(--ink);border:2px solid rgba(255,255,255,.34)}
+  /* 받은 말씀 */
+  #result{margin-bottom:auto}
+  #result > .star{margin-top:4px}
+  #who{margin-top:22px;font-weight:400;font-size:18px;color:var(--hi)}
+  #who:focus{outline:none}
+  .verse{margin-top:16px;font-family:var(--serif);font-weight:700;font-size:clamp(22px,6.5vw,27px);line-height:1.68;letter-spacing:-.02em;text-wrap:pretty}
+  .ref{margin-top:14px;font-size:15px;color:var(--hi)}
+  .bless{margin-top:26px;color:var(--mute)}
+  .unveil{animation:unveil 1.3s var(--ease) both}
+  @keyframes unveil{from{opacity:0;filter:blur(12px);transform:translateY(10px)}}
 
-  .send{margin-top:30px}
-  .send h2{margin:0 0 14px;font-size:19px;font-weight:900}
-  .lines{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0;padding:0;border:0}
-  .lines label{cursor:pointer}
+  .btn{display:block;width:100%;margin-top:26px;padding:16px;border:1px solid var(--hi);border-radius:8px;background:var(--hi);color:#10142c;
+    font-weight:700;font-size:16px;line-height:1.3;text-align:center;cursor:pointer;transition:transform .2s var(--ease),background-color .2s}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:none;color:var(--ink);border-color:var(--hair);font-weight:500}
+  .btn.ghost:active{background:rgba(255,255,255,.08)}
+
+  .part{margin-top:56px;padding-top:44px;border-top:1px solid var(--hair)}
+  /* 두 이름을 잇는 선 */
+  .tie{display:flex;align-items:center;gap:12px;justify-content:center;font-family:var(--serif);font-size:17px}
+  .tie i{flex:0 1 74px;height:1px;background:var(--hair)}
+  .tie .star{--s:26px;flex:none;margin:0;color:var(--hi)}
+  .tie b{font-weight:400;overflow-wrap:anywhere}
+  #pair h2{margin-top:18px}
+  #pair .verse{font-weight:400;font-size:20px;letter-spacing:-.01em}
+
+  .send .line{margin-top:18px}
+  .lines{margin:26px 0 0;padding:0;border:0;text-align:left}
+  .lines legend{padding:0 2px 6px;font-size:14px;color:var(--mute)}
+  .lines label{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 2px;
+    border-bottom:1px solid rgba(244,241,234,.14);font-family:var(--serif);font-size:18px;color:var(--mute);cursor:pointer;transition:color .2s}
   .lines input{position:absolute;opacity:0}
-  .lines span{display:block;padding:11px 14px;border:2px solid rgba(255,255,255,.26);border-radius:99px;font-size:14.5px;font-weight:500}
-  .lines input:checked + span{background:#fff;color:#1c1430;border-color:#fff;font-weight:700}
-  .lines input:focus-visible + span{outline:3px solid #fff;outline-offset:3px}
-  .links{margin:22px 0 0;font-size:14.5px}
-  .links a{display:inline-block;padding:10px;color:var(--ink)}
-  .foot{margin:18px 0 0;font-size:12.5px;color:var(--mute);line-height:1.7}
+  .lines .star{--s:26px;margin:0;color:var(--hi);opacity:0;transform:scale(.3) rotate(-45deg);transition:opacity .25s,transform .5s var(--ease)}
+  .lines label:has(input:checked){color:var(--ink)}
+  .lines input:checked ~ .star{opacity:1;transform:none}
+  .lines label:has(input:focus-visible){outline:2px solid var(--hi);outline-offset:2px;border-radius:4px}
+  .links{display:flex;justify-content:center;gap:8px 26px;flex-wrap:wrap;margin-top:28px}
+  a{color:var(--ink);text-decoration-color:var(--hair);text-underline-offset:6px}
+  .links a{padding:10px 0}
+  .foot{margin-top:34px;font-size:12.5px;line-height:1.75;color:var(--mute)}
 
   /* 그림 보기 */
-  .shot{position:fixed;inset:0;z-index:5;background:rgba(6,4,18,.94);display:flex;flex-direction:column;
-    align-items:center;justify-content:center;padding:16px 22px;text-align:center}
-  .shot img{max-width:100%;max-height:calc(100svh - 210px);border-radius:14px;-webkit-touch-callout:default}
-  .shot p{margin:12px 0 0;font-size:14.5px}
-  .shot .btn{max-width:340px}
+  .shot{position:fixed;inset:0;z-index:5;background:#070a18;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 24px;text-align:center}
+  .shot img{max-width:100%;max-height:calc(100svh - 230px);border-radius:6px;-webkit-touch-callout:default}
+  .shot p{margin-top:14px;color:var(--mute)}
+  .shot .btn{max-width:320px;margin-top:12px}
 
-  @media (prefers-reduced-motion:reduce){ *,*::after{animation:none!important;transition:none!important} }
+  @media (prefers-reduced-motion:reduce){ *,*::before{animation:none!important;transition:none!important} }
 </style>
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>
+<div class="dawn" aria-hidden="true"></div>
+<canvas id="field" aria-hidden="true"></canvas>
 
 <main class="wrap">
   <section id="ask">
     <p class="from" id="from" hidden></p>
-    <h1><b>2027년</b><br>너에게 주시는 말씀</h1>
-    <input class="field" id="name" maxlength="12" placeholder="이름" autocomplete="off" aria-label="이름">
-    <p class="lead" id="lead" aria-live="polite">지금 내 마음에 가까운 별을 눌러 봐 👇</p>
+    <h1>2027년<br>너에게 주시는 말씀</h1>
+    <label class="line"><span>이름</span><input id="name" maxlength="12" autocomplete="off"></label>
+    <p class="lead" id="lead" aria-live="polite">지금 내 마음에 가까운 별을 눌러 봐</p>
     <div class="moods" id="moods"></div>
   </section>
 
   <section id="result" hidden>
-    <article class="card rise">
-      <h2 id="who" tabindex="-1"></h2>
+    <span class="star" id="myStar" style="--s:84px"></span>
+    <h2 id="who" tabindex="-1"></h2>
+    <div class="unveil">
       <p class="verse" id="verse"></p>
       <p class="ref" id="ref"></p>
       <p class="bless" id="bless"></p>
-    </article>
+    </div>
     <button class="btn" id="save">스토리용 그림으로 간직하기</button>
 
-    <div id="pair" hidden>
-      <article class="card pair">
-        <h2 id="pairWho"></h2>
-        <p class="verse" id="pairVerse"></p>
-        <p class="ref" id="pairRef"></p>
-      </article>
+    <div class="part" id="pair" hidden>
+      <p class="tie"><b id="pairA"></b><i></i><span class="star"></span><i></i><b id="pairB"></b></p>
+      <h2>둘이 함께 붙들 말씀</h2>
+      <p class="verse" id="pairVerse"></p>
+      <p class="ref" id="pairRef"></p>
       <button class="btn ghost" id="savePair">둘이 받은 말씀도 그림으로</button>
     </div>
 
-    <div class="send">
+    <div class="part send">
       <h2>친구에게도 별 하나 보내기</h2>
-      <input class="field" id="to" maxlength="12" placeholder="친구 이름 (안 써도 돼요)" autocomplete="off" aria-label="친구 이름">
-      <fieldset class="lines" id="lines" aria-label="함께 보낼 한마디"></fieldset>
+      <label class="line"><span>친구 이름</span><input id="to" maxlength="12" placeholder="안 써도 돼요" autocomplete="off"></label>
+      <fieldset class="lines" id="lines"><legend>함께 보낼 한마디</legend></fieldset>
       <button class="btn" id="share">친구에게 보내기</button>
     </div>
-    <p class="links"><a href="saturday.html">토요 카페 보러 가기</a> <a href="newyear.html">처음부터 다시</a></p>
+    <p class="links"><a href="saturday.html">토요 카페 보러 가기</a><a href="newyear.html">처음부터 다시</a></p>
   </section>
 
   <p class="foot">송전초대교회 청소년부<br>경기 용인시 처인구 이동읍 경기동로 679 3층<br>성경전서 개역한글판 · 대한성서공회</p>
 </main>
 
-<div class="shot" id="shot" role="dialog" aria-label="말씀 그림" hidden>
+<div class="shot" id="shot" role="dialog" aria-modal="true" aria-label="말씀 그림" hidden>
   <img id="shotImg" alt="">
   <p>그림을 길게 누르면 저장할 수 있어요</p>
   <button class="btn" id="shotShare">인스타 · 카톡으로 보내기</button>
@@ -156,13 +184,13 @@
 </div>
 
 <script>
-// 마음 — [이름, 별 색, 배경 위, 가운데, 아래]
+// 마음 — [이름, 별빛, 새벽 가운데, 새벽 아래, 별자리 x%, y%, 별 크기]
 var M = [
-  ["설레요",       "#ffd470", "#6b3a2a", "#35182c", "#14081a"],
-  ["새로 시작해요", "#9be8a8", "#1d5a4c", "#0e2f35", "#061419"],
-  ["지쳤어요",     "#9cc9ff", "#264a80", "#13264f", "#070e22"],
-  ["외로워요",     "#ffaccb", "#6a2b5a", "#331642", "#12081d"],
-  ["걱정돼요",     "#cdb6ff", "#43348c", "#201a50", "#0b0820"]
+  ["설레요",       "#ffdc8f", "#3f2a4a", "#8f4a3c", 17, 27, 58],
+  ["새로 시작해요", "#b4ecc4", "#173c50", "#2b6b66", 50, 14, 70],
+  ["지쳤어요",     "#b5d4ff", "#1b3264", "#37598f", 83, 32, 54],
+  ["외로워요",     "#ffc0d3", "#3d2756", "#7d3f62", 66, 74, 62],
+  ["걱정돼요",     "#d6c6ff", "#2b2a66", "#564890", 25, 77, 52]
 ];
 
 // 말씀 목록 — [본문, 장절, 마음 번호(위 순서, 0부터)]
@@ -303,36 +331,60 @@ function mine(who, mood){ return pick(who + '|' + mood, V.filter(function(v){ re
 // 두 이름의 순서가 바뀌어도 같은 말씀
 function ours(a, b, not){ return pick([a, b].sort().join('&'), V.filter(function(v){ return v !== not; })); }
 
-var STAR = '50,4 61.8,35.5 95,37.5 69,58.5 77.6,91 50,72.5 22.4,91 31,58.5 5,37.5 38.2,35.5';
+// 네 갈래 빛살 하나. 작게 돌려 겹치면 여덟 갈래가 된다 (100×100)
+var RAY = 'M50 0C51.5 40 60 48.5 100 50C60 51.5 51.5 60 50 100C48.5 60 40 51.5 0 50C40 48.5 48.5 40 50 0Z';
+var STAR = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="' + RAY + '"/><path d="' + RAY +
+  '" transform="translate(50 50) rotate(45) scale(.46) translate(-50 -50)" opacity=".7"/><circle cx="50" cy="50" r="7"/></svg>';
 var q = new URLSearchParams(location.search), from = clean(q.get('from')), line = L[parseInt(q.get('m'), 10)],
     who = '', mood = 0, my, our, blob;
 
 if (from){
   $('from').hidden = false;
-  $('from').textContent = from + '님이 별을 보냈어요';
+  $('from').textContent = from + '님이 별 하나를 보냈어요';
   if (line){ var qq = document.createElement('q'); qq.textContent = line; $('from').appendChild(qq); }
 }
 $('name').value = clean(q.get('to'));
 
+// 하늘의 잔별. 화면과 그림이 같은 하늘을 쓴다
+function sprinkle(x, w, h, n, k){
+  for (var i = 0; i < n; i++){
+    var r = seed('r' + i) % 100;
+    x.globalAlpha = .16 + r / 170;
+    x.fillStyle = r % 5 ? '#fff' : '#ffe6bd';
+    x.beginPath();
+    x.arc(seed('x' + i) % 997 / 997 * w, Math.pow(seed('y' + i) % 997 / 997, 1.35) * h, (r > 93 ? 1.35 : .45 + r / 220) * k, 0, 7);
+    x.fill();
+  }
+  x.globalAlpha = 1;
+}
+(function(){
+  var c = $('field'), k = Math.min(devicePixelRatio || 1, 2);
+  function fit(){ c.width = innerWidth * k; c.height = innerHeight * k; sprinkle(c.getContext('2d'), c.width, c.height, 120, k); }
+  fit(); addEventListener('resize', fit);
+})();
+
+var path = '<svg aria-hidden="true">';
+for (var j = 1; j < M.length; j++) path += '<line x1="' + M[j-1][4] + '%" y1="' + M[j-1][5] + '%" x2="' + M[j][4] + '%" y2="' + M[j][5] + '%"/>';
+$('moods').innerHTML = path + '</svg>';
 M.forEach(function(m, i){
   var b = document.createElement('button');
   b.className = 'mood';
-  b.style.setProperty('--glow', m[1]);
-  b.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="' + STAR + '" fill="' + m[1] +
-    '" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>' + m[0];
+  b.style.cssText = 'left:' + m[4] + '%;top:' + m[5] + '%;--d:-' + i * .9 + 's';
+  b.innerHTML = '<span class="box"><span class="star" style="--s:' + m[6] + 'px;color:' + m[1] + '">' + STAR + '</span></span><b>' + m[0] + '</b>';
   b.addEventListener('click', function(){ draw(i, b); });
   $('moods').appendChild(b);
 });
+document.querySelector('.tie .star').innerHTML = $('myStar').innerHTML = STAR;
 L.forEach(function(t, i){
   var l = document.createElement('label');
-  l.innerHTML = '<input type="radio" name="m" value="' + i + '"' + (i ? '' : ' checked') + '><span>' + t + '</span>';
+  l.innerHTML = '<input type="radio" name="m" value="' + i + '"' + (i ? '' : ' checked') + '>' + t + '<span class="star">' + STAR + '</span>';
   $('lines').appendChild(l);
 });
 
 function draw(i, btn){
   if (who) return;
   var n = clean($('name').value);
-  if (!n){ $('lead').textContent = '이름부터 써 줘 🙂'; $('name').focus(); return; }
+  if (!n){ $('lead').textContent = '이름을 먼저 써 줘'; $('lead').classList.add('warn'); $('name').focus(); return; }
   who = n; mood = i;
   my = mine(who, mood);
   $('who').textContent = who + '님에게 주시는 말씀';
@@ -341,70 +393,85 @@ function draw(i, btn){
   $('bless').textContent = B[(seed(who) >>> 7) % B.length];
   if (from && from !== who){
     our = ours(from, who, my);
-    $('pairWho').textContent = from + ' · ' + who + ', 둘이 함께 붙들 말씀';
+    $('pairA').textContent = from; $('pairB').textContent = who;
     $('pairVerse').textContent = '“' + our[0] + '”';
     $('pairRef').textContent = our[1];
     $('pair').hidden = false;
   }
-  btn.classList.add('burst');
+  // 고른 별만 남아 하늘 가운데로 오르고, 그 빛깔로 새벽이 밝는다
+  var root = document.documentElement, m = M[mood], star = btn.querySelector('.star'), r = star.getBoundingClientRect(),
+      still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  root.style.setProperty('--mid', m[2]); root.style.setProperty('--low', m[3]);
+  $('myStar').style.color = m[1];
+  btn.classList.add('on'); $('ask').classList.add('leave'); root.classList.add('dawned');
+  if (!still) star.animate([{transform:'none'},
+    {transform:'translate(' + (root.clientWidth / 2 - r.left - r.width / 2) + 'px,' + (90 - r.top - r.height / 2) + 'px) scale(' + 84 / m[6] + ')'}],
+    {duration:900, easing:'cubic-bezier(.6,0,.15,1)', fill:'forwards'});
   setTimeout(function(){
-    var s = document.documentElement.style, m = M[mood];
-    s.setProperty('--hi', m[1]); s.setProperty('--a', m[2]); s.setProperty('--b', m[3]); s.setProperty('--c', m[4]);
+    root.style.setProperty('--hi', m[1]);
     $('ask').hidden = true; $('result').hidden = false;
     scrollTo(0, 0);
     $('who').focus({preventScroll:true});
-  }, 500);
+  }, still ? 0 : 900);
 }
 
 /* ---- 스토리용 그림 (1080×1920) ---- */
 function paint(title, v){
-  var c = document.createElement('canvas'), x = c.getContext('2d'), m = M[mood], i;
+  var c = document.createElement('canvas'), x = c.getContext('2d'), m = M[mood];
   c.width = 1080; c.height = 1920;
-  var g = x.createRadialGradient(540, 420, 0, 540, 420, 1500);
-  g.addColorStop(0, m[2]); g.addColorStop(.5, m[3]); g.addColorStop(1, m[4]);
+  var g = x.createLinearGradient(0, 0, 0, 1920);
+  g.addColorStop(0, '#080b1c'); g.addColorStop(.3, '#0f1531'); g.addColorStop(.7, m[2]); g.addColorStop(1, m[3]);
   x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
-  x.fillStyle = '#fff';
-  for (i = 0; i < 90; i++){
-    x.globalAlpha = .25 + (seed('o' + i) % 60) / 100;
-    x.beginPath(); x.arc(seed('x' + i) % 1080, seed('y' + i) % 1920, 1 + seed('r' + i) % 3, 0, 7); x.fill();
-  }
-  x.globalAlpha = 1;
+  sprinkle(x, 1080, 740, 130, 2.4);          // 글자 뒤에는 뿌리지 않는다: 마침표로 읽힌다
 
-  x.save(); x.translate(540 - 120, 330); x.scale(2.4, 2.4);
-  x.shadowColor = m[1]; x.shadowBlur = 70; x.fillStyle = m[1];
-  x.fill(new Path2D('M' + STAR.split(' ').join('L') + 'Z')); x.restore();
+  // 다섯 마음의 별자리, 고른 별이 가장 밝다
+  function at(k){ return [540 + (M[k][4] - 50) * 6.4, 300 + M[k][5] * 3.4]; }
+  x.strokeStyle = 'rgba(244,241,234,.34)'; x.lineWidth = 2; x.beginPath();
+  M.forEach(function(_, k){ x.lineTo.apply(x, at(k)); }); x.stroke();
+  function star(k, size){
+    var p = at(k), ray = new Path2D(RAY);
+    var h = x.createRadialGradient(p[0], p[1], 0, p[0], p[1], size * .62);
+    h.addColorStop(0, M[k][1]); h.addColorStop(1, M[k][1] + '00');
+    x.save(); x.globalAlpha = .4; x.fillStyle = h; x.fillRect(p[0] - size, p[1] - size, size * 2, size * 2); x.restore();
+    x.save(); x.fillStyle = M[k][1]; x.translate(p[0], p[1]); x.scale(size / 100, size / 100);
+    x.save(); x.translate(-50, -50); x.fill(ray); x.restore();
+    x.rotate(Math.PI / 4); x.scale(.46, .46); x.translate(-50, -50); x.globalAlpha = .7; x.fill(ray); x.restore();
+  }
+  M.forEach(function(_, k){ star(k, k === mood ? 250 : 74); });
 
   x.textAlign = 'center';
-  function put(t, y, font, color){ x.font = font; x.fillStyle = color; x.fillText(t, 540, y, 960); }
-  put('2027년', 680, '900 60px "Noto Sans KR",sans-serif', m[1]);
-  put(title, 752, '700 40px "Noto Sans KR",sans-serif', '#fff');
+  function put(t, y, font, color){ x.font = font; x.fillStyle = color; x.fillText(t, 540, y, 940); }
+  put('2027년', 790, '400 46px ' + SERIF, m[1]);
+  put(title, 856, '400 46px ' + SERIF, m[1]);
 
-  var size = 68, lines;
+  var size = 74, lines;
   do {
-    x.font = '600 ' + size + 'px "Noto Serif KR",serif';
+    x.font = '700 ' + size + 'px ' + SERIF;
     lines = [''];
     ('“' + v[0] + '”').split(' ').forEach(function(w){
       var t = (lines[lines.length - 1] + ' ' + w).trim();
-      if (x.measureText(t).width > 860) lines.push(w); else lines[lines.length - 1] = t;
+      if (x.measureText(t).width > 880) lines.push(w); else lines[lines.length - 1] = t;
     });
     size -= 4;
   } while (lines.length > 5 && size > 44);
-  var gap = (size + 4) * 1.62, y = 1135 - (lines.length - 1) * gap / 2;
-  var font = x.font;
-  lines.forEach(function(t, k){ put(t, y + k * gap, font, '#fff'); });
-  put(v[1], y + lines.length * gap + 14, '700 42px "Noto Sans KR",sans-serif', m[1]);
+  var gap = (size + 4) * 1.58, y = 1190 - (lines.length - 1) * gap / 2, font = x.font;
+  lines.forEach(function(t, k){ put(t, y + k * gap, font, '#f4f1ea'); });
+  put(v[1], y + lines.length * gap + 18, '400 42px ' + SERIF, m[1]);
 
-  put('송전초대교회 청소년부', 1580, '700 34px "Noto Sans KR",sans-serif', '#fff');
-  put('성경전서 개역한글판 · 대한성서공회', 1628, '400 24px "Noto Sans KR",sans-serif', 'rgba(255,255,255,.7)');
+  put('송전초대교회 청소년부', 1690, '500 32px "Noto Sans KR",sans-serif', '#f4f1ea');
+  put('성경전서 개역한글판 · 대한성서공회', 1738, '400 24px "Noto Sans KR",sans-serif', 'rgba(244,241,234,.8)');
   return c;
 }
+var SERIF = '"Gowun Batang",serif';
 
+var opener_;
 function openShot(title, v){
+  opener_ = document.activeElement;
   var t = title + v[0] + v[1] + '“”';
   // 글꼴이 늦거나 막혀도 그림은 나와야 한다
   Promise.race([
-    Promise.all([document.fonts.load('600 60px "Noto Serif KR"', t), document.fonts.load('700 40px "Noto Sans KR"', t),
-                 document.fonts.load('900 60px "Noto Sans KR"', '2027년')]).catch(function(){}),
+    Promise.all([document.fonts.load('700 60px "Gowun Batang"', t), document.fonts.load('400 40px "Gowun Batang"', t + '2027년'),
+                 document.fonts.load('500 32px "Noto Sans KR"', '송전초대교회 청소년부')]).catch(function(){}),
     new Promise(function(r){ setTimeout(r, 2500); })
   ]).then(function(){
     var c = paint(title, v);
@@ -424,7 +491,7 @@ $('save').addEventListener('click', function(){ openShot(who + '님에게 주시
 $('savePair').addEventListener('click', function(){ openShot(from + ' · ' + who + ' 함께 붙들 말씀', our); });
 $('shotShare').addEventListener('click', function(){ navigator.share({files:[blob]}).catch(function(){}); });
 $('shotClose').addEventListener('click', function(){ history.back(); });
-addEventListener('popstate', function(){ $('shot').hidden = true; });
+addEventListener('popstate', function(){ if (!$('shot').hidden){ $('shot').hidden = true; opener_.focus(); } });
 addEventListener('keydown', function(e){ if (e.key === 'Escape' && !$('shot').hidden) history.back(); });
 
 /* ---- 친구에게 보내기 ---- */
